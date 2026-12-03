@@ -1,0 +1,36 @@
+---
+import Bio from "../components/Bio.astro"
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { formatDate, getPosts, postExcerpt, postUrl } from "../lib/posts"
+
+const posts = await getPosts()
+---
+
+<BaseLayout title="All posts">
+  <Bio />
+  <ol style="list-style: none">
+    {posts.map(post => (
+      <li>
+        <article
+          class="post-list-item"
+          itemscope
+          itemtype="http://schema.org/Article"
+        >
+          <header>
+            <h2>
+              <a href={postUrl(post)} itemprop="url">
+                <span itemprop="headline">{post.data.title}</span>
+              </a>
+            </h2>
+            <small>{formatDate(post.data.date)}</small>
+          </header>
+          <section>
+            <p itemprop="description">
+              {post.data.description || postExcerpt(post)}
+            </p>
+          </section>
+        </article>
+      </li>
+    ))}
+  </ol>
+</BaseLayout>

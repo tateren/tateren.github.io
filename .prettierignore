@@ -1,4 +1,7 @@
-.cache
+dist
+.astro
 package.json
 package-lock.json
 public
+src/style.css
+src/normalize.css

@@ -50,7 +50,7 @@ AIはキャッシュクリアなどを試みましたが、状況は変わらず
 
 AIはまず、脆弱性への対応は重要であると述べた上で、安全な修正計画を提案。`npm audit fix`では破壊的変更が起きてしまう問題に対し、`package.json`の`overrides`機能を使う方法を提示してくれました。
 
-```json:title=package.json
+```json
   "overrides": {
     "cookie": ">=0.7.0",
     "tmp": ">=0.2.4"

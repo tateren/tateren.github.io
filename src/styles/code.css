@@ -1,0 +1,76 @@
+/*
+ * コードの見た目を Gatsby 版（Prism + prism-one-dark）に合わせる。
+ * 色は Shiki の one-dark-pro テーマが付ける。
+ */
+
+.astro-code,
+.blog-post :not(pre) > code {
+  background: hsl(220, 13%, 18%);
+  color: hsl(220, 14%, 71%);
+  text-shadow: 0 1px rgba(0, 0, 0, 0.3);
+  font-family:
+    "Fira Code", "Fira Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  direction: ltr;
+  text-align: left;
+  word-spacing: normal;
+  word-break: normal;
+  line-height: 1.5;
+  tab-size: 2;
+  hyphens: none;
+}
+
+.astro-code {
+  padding: 1em;
+  /* Gatsby 版の .gatsby-highlight の下マージンに合わせる */
+  margin: 0.5em 0 var(--spacing-8);
+  overflow: auto;
+  border-radius: 0.3em;
+  white-space: pre;
+}
+
+.astro-code code {
+  font-family: inherit;
+}
+
+.blog-post :not(pre) > code {
+  padding: 0.2em 0.3em;
+  border-radius: 0.3em;
+  white-space: normal;
+}
+
+/* 記事の中の画像（Gatsby 版は最大幅 630px で中央寄せ） */
+.blog-post section img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/*
+ * 脚注。Astro（remark-gfm）は見出し「Footnotes」を sr-only で出すので隠し、
+ * Gatsby 版と同じく脚注の前に区切り線を入れる。
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.footnotes::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 0.5em 0;
+  background: var(--color-accent);
+}
+
+/* Gatsby 版の脚注は <p> で囲まれていなかったので、行の高さを li に合わせる */
+.footnotes li > p {
+  line-height: inherit;
+}

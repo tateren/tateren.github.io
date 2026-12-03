@@ -52,9 +52,9 @@ module.exports = {
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     {
-      resolve: `gatsby-plugin-google-analytics`,
+      resolve: `gatsby-plugin-google-gtag`,
       options: {
-        trackingId: `G-6HYGS76WKK`,
+        trackingIds: [`G-6HYGS76WKK`],
       },
     },
     {
@@ -101,7 +101,7 @@ module.exports = {
               }
             }`,
             output: "/rss.xml",
-            title: "Gatsby Starter Blog RSS Feed",
+            title: "tateren.github.io RSS Feed",
           },
         ],
       },
@@ -109,8 +109,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `Gatsby Starter Blog`,
-        short_name: `Gatsby`,
+        name: `tateren.github.io`,
+        short_name: `tateren`,
         start_url: `/`,
         background_color: `#ffffff`,
         theme_color: `#663399`,

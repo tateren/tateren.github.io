@@ -1,0 +1,72 @@
+---
+import type { GetStaticPaths } from "astro"
+import { render } from "astro:content"
+import Bio from "../components/Bio.astro"
+import BaseLayout from "../layouts/BaseLayout.astro"
+import {
+  formatDate,
+  getPosts,
+  postExcerpt,
+  postUrl,
+  type Post,
+} from "../lib/posts"
+
+export const getStaticPaths = (async () => {
+  // 前後の記事は日付順（古い記事 ← → 新しい記事）
+  const posts = (await getPosts()).reverse()
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      previous: index === 0 ? null : posts[index - 1],
+      next: index === posts.length - 1 ? null : posts[index + 1],
+    },
+  }))
+}) satisfies GetStaticPaths
+
+interface Props {
+  post: Post
+  previous: Post | null
+  next: Post | null
+}
+
+const { post, previous, next } = Astro.props
+const { Content } = await render(post)
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description || postExcerpt(post, 160)}
+>
+  <article class="blog-post" itemscope itemtype="http://schema.org/Article">
+    <header>
+      <h1 itemprop="headline">{post.data.title}</h1>
+      <p>{formatDate(post.data.date)}</p>
+    </header>
+    <section itemprop="articleBody">
+      <Content />
+    </section>
+    <hr />
+    <footer>
+      <Bio />
+    </footer>
+  </article>
+  <nav class="blog-post-nav">
+    <ul style="display: flex; flex-wrap: wrap; justify-content: space-between; list-style: none; padding: 0">
+      <li>
+        {previous && (
+          <a href={postUrl(previous)} rel="prev">
+            ← {previous.data.title}
+          </a>
+        )}
+      </li>
+      <li>
+        {next && (
+          <a href={postUrl(next)} rel="next">
+            {next.data.title} →
+          </a>
+        )}
+      </li>
+    </ul>
+  </nav>
+</BaseLayout>

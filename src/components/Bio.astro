@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets"
+import profilePic from "../images/profile-pic.jpg"
+import { SITE } from "../consts"
+---
+
+<div class="bio">
+  <Image
+    class="bio-avatar"
+    src={profilePic}
+    width={50}
+    height={50}
+    densities={[1, 2]}
+    quality={95}
+    alt="Profile picture"
+  />
+  <p>
+    Written by
+    <a href={`https://x.com/${SITE.social.x}`}>
+      <strong>@{SITE.author}</strong>
+    </a>
+  </p>
+</div>

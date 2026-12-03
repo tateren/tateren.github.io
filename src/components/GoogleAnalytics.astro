@@ -1,0 +1,28 @@
+---
+import { SITE } from "../consts"
+
+// 本番ビルドでだけ出す。ローカルで本番ビルドを確認するときは
+// PUBLIC_DISABLE_GA=1 を付けてビルドすると計測しない。
+const enabled =
+  import.meta.env.PROD && import.meta.env.PUBLIC_DISABLE_GA !== "1"
+const id = SITE.gaMeasurementId
+
+// GA4 の標準のスニペット（gtag をグローバルに定義する）
+const snippet = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${id}');`
+---
+
+{enabled && (
+  <>
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
+    />
+    <script is:inline set:html={snippet} />
+  </>
+)}
